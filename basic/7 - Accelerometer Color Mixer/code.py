@@ -11,6 +11,13 @@ The Circuit Playground is continuously checking the values from the acceleromete
 """
 
 from adafruit_circuitplayground.express import cpx
+import time
+
+cpx.pixels.brightness = 0.3
+
+def get_colour(val): #AI definitely helped with this math I don't get it
+    val = max(-9.81, min(9.81, val))
+    return int((val + 9.81) / 19.62 * 255)
 
 # Setup code goes here
 # - Import libraries
@@ -25,4 +32,11 @@ while True:
     # - Processing data
     # - Updating outputs
     # - And so on
-    pass
+    x, y, z = cpx.acceleration
+
+    red = get_colour(x)
+    green = get_colour(y)
+    blue = get_colour(z)
+
+    cpx.pixels.fill((red, green, blue))
+    time.sleep(0.01)

@@ -8,6 +8,7 @@ You may choose the threshold value so that the program works in an expected way.
 """
 
 from adafruit_circuitplayground.express import cpx
+import time
 
 # Setup code goes here
 # - Import libraries
@@ -16,10 +17,20 @@ from adafruit_circuitplayground.express import cpx
 # - Define functions
 # - And so on
 
+min_light = 25
+WHITE = (255, 255, 255)
+OFF = (0, 0, 0)
+
+cpx.pixels.brightness = 0.3
+
 while True:
     # Looping code goes here
     # - Checking for inputs
     # - Processing data
     # - Updating outputs
     # - And so on
-    pass
+    if cpx.light < min_light:
+        cpx.pixels.fill(WHITE)
+    else:
+        cpx.pixels.fill(OFF)
+    time.sleep(0.1)

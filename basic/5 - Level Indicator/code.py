@@ -9,6 +9,13 @@ The Circuit Playground Express in continuously checking its accelerometer values
 """
 
 from adafruit_circuitplayground.express import cpx
+import time
+
+RED = (255, 0, 0)
+GREEN = (0, 255, 0)
+OFF = (0, 0, 0)
+
+cpx.pixels.brightness = 0.3
 
 # Setup code goes here
 # - Import libraries
@@ -23,4 +30,24 @@ while True:
     # - Processing data
     # - Updating outputs
     # - And so on
-    pass
+    x, y, z = cpx.acceleration
+    cpx.pixels.fill(OFF)
+
+    if -1 <= x <= 1 and -1 <= y <= 1:
+        cpx.pixels.fill(GREEN)
+        cpx.stop_tone()
+    else: #I didn't know whether to go with initial instruction where it says deadzones are -1 and 1 or the next part where it just said <1 and >1, so I went with the first one cuz it made more sense.
+        cpx.start_tone(440)
+        if x > 1:
+            for i in range(5, 10):
+                cpx.pixels[i] = RED
+        if x < -1:
+            for i in range(0, 5):
+                cpx.pixels[i] = RED
+        if y > 1:
+            for i in [0, 1, 2, 7, 8, 9]:
+                cpx.pixels[i] = RED
+        if y < -1:
+            for i in range(2, 8):
+                cpx.pixels[i] = RED
+    time.sleep(0.1)
